@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surah Al-Fatihah dan Hukum Tajwid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        details > summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 1rem;
+            background-color: #EBF8FF;
+            border: 1px solid #BEE3F8;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+            color: #2C5282;
+        }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] > summary {
+            background-color: #BEE3F8;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        details > summary:hover { background-color: #BEE3F8; }
+        .accordion-content {
+            padding: 1rem;
+            background-color: #EBF8FF;
+            border: 1px solid #BEE3F8;
+            border-top: none;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+        }
+        .quiz-option {
+            transition: all 0.2s;
+        }
+        .quiz-option:disabled {
+            cursor: not-allowed;
+            background-color: #E2E8F0; /* gray-300 */
+        }
+        .correct-answer-review {
+            color: #2F855A; /* green-800 */
+            font-weight: bold;
+        }
+        .incorrect-answer-review {
+            color: #C53030; /* red-800 */
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body class="bg-blue-50 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white text-gray-800 p-6 md:p-8 rounded-2xl shadow-xl w-full max-w-4xl border-2 border-blue-200">
+        <!-- ... Bahagian Surah & Tajwid sedia ada ... -->
+        <div class="text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2 font-amiri text-blue-900">سُوْرَةُ الْفَاتِحَةِ</h1>
+            <p class="text-lg text-gray-500 mb-6">Surah Al-Fatihah</p>
+        </div>
+        <div class="bg-blue-100 rounded-lg p-4 mb-8">
+             <canvas id="surahCanvas"></canvas>
+        </div>
+        <div class="text-left space-y-4 mb-12">
+            <h2 class="text-2xl font-bold text-center mb-6 text-blue-900">Hukum Tajwid Dalam Surah Al-Fatihah</h2>
+            <!-- ... Akordion sedia ada ... -->
+            <details class="rounded-lg">
+                <summary class="font-semibold text-lg flex justify-between items-center"><span>1. Hukum Mad</span><span class="transform transition-transform duration-200">&#9662;</span></summary>
+                <div class="accordion-content space-y-4 text-gray-700">
+                    <div class="p-4 bg-white rounded-md border border-blue-200"><h4 class="font-semibold text-blue-700">a) Mad Asli (Mad Tabie)</h4><p><strong>Penerangan:</strong> Apabila fathah bertemu Alif (ا), kasrah bertemu Ya Sakinah (يْ), atau dhommah bertemu Wau Sakinah (وْ).</p><p><strong>Cara Bacaan:</strong> Panjang 2 harakat.</p><p><strong>Contoh:</strong> <span class="font-amiri text-xl text-gray-800">الْعٰلَمِيْنَ</span>, <span class="font-amiri text-xl text-gray-800">مٰلِكِ</span>, <span class="font-amiri text-xl text-gray-800">الصِّرَاطَ</span>, <span class="font-amiri text-xl text-gray-800">الَّذِيْنَ</span></p></div>
+                    <div class="p-4 bg-white rounded-md border border-blue-200"><h4 class="font-semibold text-blue-700">b) Mad 'Aridh Lissukun</h4><p><strong>Penerangan:</strong> Mad Asli di akhir ayat ketika berhenti (waqaf).</p><p><strong>Cara Bacaan:</strong> Boleh 2, 4, atau 6 harakat.</p><p><strong>Contoh:</strong> <span class="font-amiri text-xl text-gray-800">الْعٰلَمِيْنَ</span>, <span class="font-amiri text-xl text-gray-800">الرَّحِيْمِ</span>, <span class="font-amiri text-xl text-gray-800">الدِّيْنِ</span>, <span class="font-amiri text-xl text-gray-800">نَسْتَعِيْنُ</span></p></div>
+                    <div class="p-4 bg-white rounded-md border border-blue-200"><h4 class="font-semibold text-blue-700">c) Mad Lin</h4><p><strong>Penerangan:</strong> Wau (وْ) atau Ya (يْ) sakinah selepas huruf berbaris atas, ketika waqaf.</p><p><strong>Cara Bacaan:</strong> Lembut, panjang 2, 4, atau 6 harakat.</p><p><strong>Contoh:</strong> <span class="font-amiri text-xl text-gray-800">يَوْمِ</span>, <span class="font-amiri text-xl text-gray-800">غَيْرِ</span>, <span class="font-amiri text-xl text-gray-800">عَلَيْهِمْ</span> (jika berhenti padanya).</p><div class="mt-3 p-3 bg-yellow-100 border-l-4 border-yellow-400 text-yellow-800 rounded-r-lg"><p class="font-bold">Nota Penting!</p><p>Hukum Mad Lin ini hanya berlaku jika kita <strong>berhenti (waqaf)</strong> pada kalimah tersebut. Jika bacaan disambung (wasal), ia dibaca seperti biasa tanpa perlu dipanjangkan.</p></div></div>
+                    <div class="p-4 bg-white rounded-md border border-blue-200"><h4 class="font-semibold text-blue-700">d) Mad Lazim Kalimi Muthaqqal</h4><p><strong>Penerangan:</strong> Mad Asli bertemu huruf bersabdu (syaddah) dalam satu kalimah.</p><p><strong>Cara Bacaan:</strong> Wajib panjang 6 harakat.</p><p><strong>Contoh:</strong> <span class="font-amiri text-xl text-gray-800">الضَّآلِّيْنَ</span></p></div>
+                </div>
+            </details>
+            <details class="rounded-lg"><summary class="font-semibold text-lg flex justify-between items-center"><span>2. Hukum Nun Sakinah dan Tanwin</span><span class="transform transition-transform duration-200">&#9662;</span></summary><div class="accordion-content space-y-4 text-gray-700"><div class="p-4 bg-white rounded-md border border-blue-200"><h4 class="font-semibold text-blue-700">a) Izhar Halqi</h4><p><strong>Penerangan:</strong> Nun Sakinah (نْ) atau Tanwin bertemu huruf kerongkong (ء, هـ, ع, ح, غ, х).</p><p><strong>Cara Bacaan:</strong> Sebutan Nun (نْ) jelas tanpa dengung.</p><p><strong>Contoh:</strong> <span class="font-amiri text-xl text-gray-800">اَنْعَمْتَ</span> (Nun bertemu 'Ain)</p></div></div></details>
+            <details class="rounded-lg"><summary class="font-semibold text-lg flex justify-between items-center"><span>3. Hukum Wajibul Ghunnah</span><span class="transform transition-transform duration-200">&#9662;</span></summary><div class="accordion-content space-y-4 text-gray-700"><div class="p-4 bg-white rounded-md border border-blue-200"><p><strong>Penerangan:</strong> Berlaku pada setiap huruf Nun (نّ) dan Mim (مّ) yang bersabdu.</p><p><strong>Cara Bacaan:</strong> Wajib dengung selama 2 harakat.</p><p><strong>Contoh:</strong> Tiada contoh di dalam Surah Al-Fatihah.</p></div></div></details>
+        </div>
+
+        <!-- Bahagian Kuiz Baharu -->
+        <div class="border-t-2 border-blue-200 pt-8">
+            <div id="quiz-container" class="text-center">
+                <div id="quiz-intro">
+                    <h2 class="text-2xl font-bold text-center mb-4 text-blue-900">Kuiz Tajwid Al-Fatihah</h2>
+                    <p class="text-gray-600 mb-6">Jawab semua soalan. Skor akan ditunjukkan di akhir kuiz.</p>
+                    <button id="start-quiz-btn" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors">
+                        Mula Kuiz
+                    </button>
+                </div>
+
+                <div id="quiz-area" class="hidden text-left">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-blue-800">Soalan <span id="question-number"></span></h3>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 ml-4">
+                            <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <p id="question-text" class="text-xl font-semibold mb-6 text-gray-800 min-h-[6rem]"></p>
+                    <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Pilihan jawapan akan dijana di sini -->
+                    </div>
+                </div>
+
+                <div id="results-area" class="hidden">
+                    <h3 class="text-2xl font-bold text-blue-900 mb-4">Tahniah, Kuiz Selesai!</h3>
+                    <p class="text-lg text-gray-700 mb-2">Skor Akhir Anda:</p>
+                    <p class="text-5xl font-bold text-blue-600 mb-8" id="final-score"></p>
+                    <div id="review-area" class="text-left space-y-4 mb-8 border-t pt-6">
+                        <h4 class="text-xl font-bold text-center text-blue-800">Ulasan Jawapan</h4>
+                        <!-- Ulasan akan dijana di sini -->
+                    </div>
+                    <button id="restart-quiz-btn" class="bg-yellow-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-yellow-600 transition-colors">
+                        Cuba Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ... Skrip untuk Kanvas dan Akordion sedia ada ...
+        window.onload = async function() {
+            await document.fonts.ready;
+            const canvas = document.getElementById('surahCanvas');
+            const ctx = canvas.getContext('2d');
+            const verses = ["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ","اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِیْنَ","الرَّحْمٰنِ الرَّحِیْمِ","مٰلِكِ یَوْمِ الدِّیْنِ","اِیَّاكَ نَعْبْدُ وَ اِیَّاكَ نَسْتَعِیْنُ","اِهْدِنَا الصِّرَاطَ الْمُسْتَقِیْمَ","صِرَاطَ الَّذِیْنَ اَنْعَمْتَ عَلَیْهِمْ ﴰ","غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَ لَا الضَّآلِّيْنَ"];
+            function drawText() {
+                const container = canvas.parentElement; const dpr = window.devicePixelRatio || 1; const rect = container.getBoundingClientRect();
+                canvas.width = rect.width * dpr;
+                const fontSize = canvas.width > 768 ? 24 : 16; const lineHeight = fontSize * 2.0;
+                canvas.height = (verses.length + 0.5) * lineHeight * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#1E3A8A'; ctx.font = `bold ${fontSize}px Amiri`; ctx.textAlign = 'center'; ctx.direction = 'rtl';
+                let y = lineHeight; verses.forEach(verse => { ctx.fillText(verse, rect.width / 2, y); y += lineHeight; });
+            }
+            drawText(); window.addEventListener('resize', drawText);
+            document.querySelectorAll('details').forEach(details => {
+                const arrow = details.querySelector('summary span:last-child');
+                details.addEventListener('toggle', () => { arrow.style.transform = details.open ? 'rotate(180deg)' : 'rotate(0deg)'; });
+            });
+
+            // --- SKRIP KUIZ DIKEMAS KINI ---
+            const allQuestions = [
+                // Soalan sedia ada yang telah dibaiki
+                { question: "Perhatikan kalimah <span class='font-amiri text-2xl'>الْعٰلَمِيْنَ</span>. Apakah hukum Mad utama jika berhenti padanya?", options: ["Mad 'Aridh Lissukun", "Mad Lazim", "Mad Lin", "Izhar Halqi"], answer: "Mad 'Aridh Lissukun" },
+                { question: "Apakah hukum tajwid yang terdapat pada perkataan <span class='font-amiri text-2xl'>اِيَّاكَ</span>?", options: ["Mad Asli", "Mad Lin", "Izhar Halqi", "Mad Lazim"], answer: "Mad Asli" },
+                { question: "Pada ayat <span class='font-amiri text-2xl'>صِرَاطَ الَّذِيْنَ اَنْعَمْتَ</span>, apakah hukum Nun Sakinah (نْ) yang ada?", options: ["Izhar Halqi", "Ikhfa' Hakiki", "Iqlab", "Idgham"], answer: "Izhar Halqi" },
+                { question: "Hukum Mad Lazim Kalimi Muthaqqal terdapat pada kalimah...", options: ["<span class='font-amiri text-2xl'>الضَّآلِّيْنَ</span>", "<span class='font-amiri text-2xl'>الرَّحِيْمِ</span>", "<span class='font-amiri text-2xl'>اَنْعَمْتَ</span>", "<span class='font-amiri text-2xl'>يَوْمِ</span>"], answer: "<span class='font-amiri text-2xl'>الضَّآلِّيْنَ</span>" },
+                { question: "Jika anda waqaf (berhenti) pada kalimah <span class='font-amiri text-2xl'>غَيْرِ</span>, hukum apakah yang berlaku?", options: ["Mad Lin", "Mad Asli", "Qalqalah", "Izhar Halqi"], answer: "Mad Lin" },
+                { question: "Dalam kalimah <span class='font-amiri text-2xl'>الرَّحْمٰنِ</span>, Alif kecil (ٰ) menandakan hukum...", options: ["Mad Asli", "Mad Lazim", "Alif Lam Syamsiyyah", "Alif Lam Qamariyyah"], answer: "Mad Asli" },
+                
+                // Soalan 3: Diperbaiki untuk mengelakkan kekeliruan
+                { question: "Kalimah manakah yang mempunyai hukum bacaan Mad Asli yang jelas (bukan di akhir ayat)?", options: ["<span class='font-amiri text-2xl'>الصِّرَاطَ</span>", "<span class='font-amiri text-2xl'>نَسْتَعِيْنُ</span>", "<span class='font-amiri text-2xl'>عَلَيْهِمْ</span>", "<span class='font-amiri text-2xl'>رَبِّ</span>"], answer: "<span class='font-amiri text-2xl'>الصِّرَاطَ</span>" },
+                
+                { question: "Mad 'Aridh Lissukun berlaku apabila kita ______ pada akhir ayat.", options: ["Berhenti (waqaf)", "Menyambung (wasal)", "Dengung", "Melantun"], answer: "Berhenti (waqaf)" },
+                { question: "Berapakah harakat bacaan untuk Mad Asli?", options: ["2 harakat", "4 harakat", "6 harakat", "1 harakat"], answer: "2 harakat" },
+
+                // Soalan 1: Diperbaiki dengan pilihan jawapan yang lebih unik
+                { question: "Contoh Mad 'Aridh Lissukun dalam surah Al-Fatihah ialah...", options: ["نَسْتَعِيْنُ", "اَنْعَمْتَ", "الضَّآلِّيْنَ", "يَوْمِ"], answer: "نَسْتَعِيْنُ" },
+                
+                { question: "Hukum Mad Lin hanya berlaku jika bacaan _______.", options: ["Dihentikan", "Disambungkan", "Didengungkan", "Dibaca laju"], answer: "Dihentikan" },
+
+                // Soalan 2: Kesalahan ejaan diperbaiki
+                { question: "Pilih contoh yang mengandungi hukum Mad Asli.", options: ["مٰلِكِ", "اَنْعَمْتَ", "عَلَيْهِمْ", "يَوْمِ"], answer: "مٰلِكِ" },
+                
+                { question: "Pada kalimah الضَّآلِّيْنَ, terdapat hukum Mad...", options: ["Lazim Kalimi Muthaqqal", "'Aridh Lissukun", "Asli", "Lin"], answer: "Lazim Kalimi Muthaqqal" },
+                
+                // Soalan 4: Pilihan jawapan yang mengelirukan dibuang
+                { question: "Apakah hukum bagi Nun (نّ) dan Mim (مّ) yang bersabdu?", options: ["Wajibul Ghunnah", "Izhar Halqi", "Qalqalah", "Mad Lin"], answer: "Wajibul Ghunnah" },
+                
+                { question: "Izhar Halqi berlaku apabila Nun Sakinah bertemu huruf...", options: ["Kerongkong (Halqi)", "Bibir (Syafawi)", "Lidah", "Hidung"], answer: "Kerongkong (Halqi)" }
+            ];
+
+            const startBtn = document.getElementById('start-quiz-btn');
+            const quizIntro = document.getElementById('quiz-intro');
+            const quizArea = document.getElementById('quiz-area');
+            const resultsArea = document.getElementById('results-area');
+            const questionNumber = document.getElementById('question-number');
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const restartQuizBtn = document.getElementById('restart-quiz-btn');
+            const finalScore = document.getElementById('final-score');
+            const reviewArea = document.getElementById('review-area');
+            const progressBar = document.getElementById('progress-bar');
+
+            let shuffledQuestions = [];
+            let userAnswers = [];
+            let currentQuestionIndex = 0;
+
+            function shuffleArray(array) { return array.sort(() => Math.random() - 0.5); }
+
+            function startQuiz() {
+                quizIntro.classList.add('hidden');
+                resultsArea.classList.add('hidden');
+                quizArea.classList.remove('hidden');
+                
+                userAnswers = [];
+                currentQuestionIndex = 0;
+                shuffledQuestions = shuffleArray([...allQuestions]);
+                
+                showQuestion();
+            }
+
+            function showQuestion() {
+                const question = shuffledQuestions[currentQuestionIndex];
+                const progress = ((currentQuestionIndex) / shuffledQuestions.length) * 100;
+                progressBar.style.width = `${progress}%`;
+                
+                questionNumber.textContent = `${currentQuestionIndex + 1} / ${shuffledQuestions.length}`;
+                questionText.innerHTML = question.question;
+
+                optionsContainer.innerHTML = '';
+                const shuffledOptions = shuffleArray([...question.options]);
+
+                shuffledOptions.forEach(option => {
+                    const button = document.createElement('button');
+                    button.innerHTML = option;
+                    button.className = 'quiz-option w-full p-4 border-2 border-blue-200 rounded-lg hover:bg-blue-100 hover:border-blue-400 text-left';
+                    button.onclick = () => selectAnswer(option);
+                    optionsContainer.appendChild(button);
+                });
+            }
+
+            function selectAnswer(selectedOption) {
+                userAnswers.push(selectedOption);
+                
+                const allOptions = optionsContainer.querySelectorAll('button');
+                allOptions.forEach(btn => btn.disabled = true);
+
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < shuffledQuestions.length) {
+                        showQuestion();
+                    } else {
+                        showResults();
+                    }
+                }, 300); // Tunggu sekejap sebelum ke soalan seterusnya
+            }
+
+            function showResults() {
+                quizArea.classList.add('hidden');
+                resultsArea.classList.remove('hidden');
+                progressBar.style.width = '100%';
+
+                let score = 0;
+                reviewArea.innerHTML = '<h4 class="text-xl font-bold text-center text-blue-800">Ulasan Jawapan</h4>';
+                
+                shuffledQuestions.forEach((question, index) => {
+                    const userAnswer = userAnswers[index];
+                    const isCorrect = userAnswer === question.answer;
+                    if (isCorrect) score++;
+
+                    const reviewBlock = document.createElement('div');
+                    reviewBlock.className = `p-4 rounded-lg border ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`;
+                    
+                    reviewBlock.innerHTML = `
+                        <p class="font-bold mb-2">Soalan ${index + 1}:</p>
+                        <p class="mb-2">${question.question}</p>
+                        <p>Jawapan Anda: <span class="${isCorrect ? 'correct-answer-review' : 'incorrect-answer-review'}">${userAnswer}</span></p>
+                        ${!isCorrect ? `<p>Jawapan Betul: <span class="correct-answer-review">${question.answer}</span></p>` : ''}
+                    `;
+                    reviewArea.appendChild(reviewBlock);
+                });
+
+                finalScore.textContent = `${score} / ${shuffledQuestions.length}`;
+            }
+
+            startBtn.addEventListener('click', startQuiz);
+            restartQuizBtn.addEventListener('click', () => {
+                resultsArea.classList.add('hidden');
+                quizIntro.classList.remove('hidden');
+            });
+        };
+    </script>
+</body>
+</html>
+
+
